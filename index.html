@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RabbitMQ | Nishan</title>
+    <link rel="icon" type="image/svg+xml" href="https://www.rabbitmq.com/assets/files/rabbitmq-logo-e91cacd38fcef5219149bc5cfa10b384.svg" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="https://github.com/nishan023/rabbitmq.git" class="github-link" target="_blank"><i class="fab fa-github"></i></a>
+    
+    <main>
+        <header>
+            <h1>RabbitMQ Complete Guide</h1>
+            <p class="lead">From Beginner to Advanced Concepts</p>
+            <div class="main-image">
+                <img src="images/ai-overview.png" alt="RabbitMQ Overview" id="hero-image">
+            </div>
+        </header>
+
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+            <div class="card">
+                <h3>What is RabbitMQ?</h3>
+                <p>RabbitMQ is a <strong>message broker system</strong> used for communication between different services in a distributed system. It allows applications to <strong>send and receive messages asynchronously</strong> instead of direct communication.</p>
+                
+                <h3>Why RabbitMQ is used?</h3>
+                <p>In traditional systems, direct communication leads to tight coupling and blocking operations. RabbitMQ solves this by providing:</p>
+                <ul>
+                    <li>Loose coupling</li>
+                    <li>Asynchronous processing</li>
+                    <li>High scalability</li>
+                    <li>Reliable message delivery</li>
+                    <li>Fault tolerance</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="core-concepts">
+            <h2>2. Core Concepts</h2>
+            <div class="grid">
+                <div class="card">
+                    <strong>Exchange</strong>
+                    <p>The <strong>Post Office</strong> of RabbitMQ. It receives all messages from producers and directs them to specific queues. It never stores messages; it only routes them.</p>
+                </div>
+                <div class="card">
+                    <strong>Routing Key</strong>
+                    <p>The <strong>Address</strong> on the message envelope. It is a string attached to the message by the producer which tells the exchange where to send the data.</p>
+                </div>
+                <div class="card">
+                    <strong>Binding Key</strong>
+                    <p>The <strong>Filter</strong> or link between an exchange and a queue. For a message to reach a queue, its Routing Key must satisfy the rules of the Binding Key.</p>
+                </div>
+                <div class="card">
+                    <strong>Queue</strong>
+                    <p>The <strong>Mailbox</strong>. It stores messages safely until a consumer is ready to process them. Unlike exchanges, queues are persistent and hold data.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture">
+            <h2>3. Architecture</h2>
+            <div class="card">
+                <p>The basic flow is: <code>Producer → Exchange → Queue → Consumer</code></p>
+                <img src="images/overview.png" alt="Architecture Overview" class="content-image">
+            </div>
+        </section>
+
+        <section id="exchange-types">
+            <h2>4. Types of Exchanges</h2>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><span class="badge">4.1</span> Direct Exchange</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> The simplest form of routing where a message goes to specific queues based on a unique key.</p>
+                            <p><strong>Mechanism:</strong> Routes messages using an <strong>exact match</strong> between the routing key and the binding key.</p>
+                            <p><strong>Use Case:</strong> Targeted notifications or distributing specific tasks to specialized workers.</p>
+                            <div class="pill-row">
+                                <span class="pill">Routing Key: email</span>
+                                <span class="pill">Queue Binding: email</span>
+                            </div>
+                            <img src="images/1 consumer.png" alt="Direct Exchange 1 Consumer" class="content-image">
+                            <img src="images/2 consumer.png" alt="Direct Exchange 2 Consumers" class="content-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><span class="badge">4.2</span> Topic Exchange</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A flexible routing system that allows consumers to subscribe to patterns of messages.</p>
+                            <p><strong>Mechanism:</strong> Uses <strong>pattern matching</strong> with dot-separated routing keys and wildcards:</p>
+                            <ul>
+                                <li><code>*</code> → Matches exactly one word (e.g., <code>usa.*</code> matches <code>usa.news</code>).</li>
+                                <li><code>#</code> → Matches zero or more words (e.g., <code>usa.#</code> matches <code>usa.news.sports</code>).</li>
+                            </ul>
+                            <p><strong>Use Case:</strong> Geographic routing, category-based news feeds, or complex microservice event streams.</p>
+                            <img src="images/topic.png" alt="Topic Exchange" class="content-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><span class="badge">4.3</span> Fanout Exchange</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A broadcast-style routing system that ignores routing keys entirely.</p>
+                            <p><strong>Mechanism:</strong> <strong>Broadcasts every message</strong> it receives to all queues that are bound to it.</p>
+                            <p><strong>Use Case:</strong> Real-time leaderboard updates, group chats, or distributing global configuration changes.</p>
+                            <img src="images/fanout.png" alt="Fanout Exchange" class="content-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><span class="badge">4.4</span> Header Exchange</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> An advanced routing system based on message attributes rather than routing keys.</p>
+                            <p><strong>Mechanism:</strong> Uses <strong>message headers</strong> for routing. It supports logic like:</p>
+                            <ul>
+                                <li><code>x-match = all</code>: All specified headers must match.</li>
+                                <li><code>x-match = any</code>: At least one header must match.</li>
+                            </ul>
+                            <p><strong>Use Case:</strong> Complex filtering systems where multiple independent criteria must be met (e.g., file type + priority + region).</p>
+                            <img src="images/header.png" alt="Header Exchange" class="content-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><span class="badge">4.5</span> Priority Queue</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A specialized queue that reorders messages based on a priority value.</p>
+                            <p><strong>Mechanism:</strong> Messages are assigned a <strong>priority level</strong> (e.g., 0-10). The broker delivers higher-priority messages first.</p>
+                            <p><strong>Use Case:</strong> Ensuring critical system alerts or high-value payments are processed before background logging tasks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advanced-concepts">
+            <h2>5. Advanced Concepts</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>ACK (Acknowledgement)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A signal sent by the consumer back to the broker to confirm that a specific message has been processed.</p>
+                            <p><strong>Why:</strong> Prevents message loss if a consumer crashes mid-process. The broker only deletes the message after receiving this signal.</p>
+                            <p><strong>Case:</strong> Essential for any critical task where data integrity is required.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Retry Mechanism</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> Automatically attempting to process a failed message again before giving up.</p>
+                            <p><strong>Why:</strong> Handles transient errors like database timeouts or temporary network glitches.</p>
+                            <p><strong>Case:</strong> Used when interacting with external APIs or volatile internal resources.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>DLQ (Dead Letter Queue)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A dedicated queue where messages are sent if they fail all retry attempts or are rejected.</p>
+                            <p><strong>Why:</strong> Prevents "poison pill" messages from blocking your main queues and allows manual inspection of failures.</p>
+                            <p><strong>Case:</strong> Debugging invalid data formats or unrecoverable logic errors.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Priority Queue</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A queue where messages are assigned a priority level (typically 0-10).</p>
+                            <p><strong>Why:</strong> Ensures that urgent messages are processed before background tasks, even if they arrive later.</p>
+                            <p><strong>Case:</strong> Processing high-priority payments before low-priority log archiving.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Durable Queue</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p><strong>What:</strong> A queue property that ensures its metadata is persisted to disk.</p>
+                            <p><strong>Why:</strong> Prevents the loss of queue structures and messages (if persistent) during broker restarts or crashes.</p>
+                            <p><strong>Case:</strong> Recommended for all production environments to ensure system resilience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="docker-setup">
+            <h2>6. Docker Setup</h2>
+            <div class="card">
+                <p>Run RabbitMQ locally with the management dashboard using this command:</p>
+                <pre><code>docker run -d \
+  --name rabbitmq-server \
+  -p 5672:5672 \
+  -p 15672:15672 \
+  rabbitmq:3-management</code></pre>
+                <ul>
+                    <li><strong>5672:</strong> Standard AMQP port for application communication.</li>
+                    <li><strong>15672:</strong> Management Web UI (Username/Password: guest/guest).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sample-code">
+            <h2>7. Node.js Implementation</h2>
+            <div class="card" style="margin-bottom: 20px;">
+                <p>First, install the <strong>amqplib</strong> library in your project:</p>
+                <pre><code>npm install amqplib</code></pre>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Producer Code (Direct)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <pre><code>import amqp from "amqplib";
+
+const sendMessage = async () => {
+  const connection = await amqp.connect("amqp://localhost");
+  const channel = await connection.createChannel();
+  
+  const exchange = "nishan_exchange";
+  const exchangeType = "direct";
+  const routingKey = "nishan_routing_key";
+
+  // Assert Exchange and Queue
+  await channel.assertExchange(exchange, exchangeType, { durable: false });
+  await channel.assertQueue("mail_queue", { durable: false });
+  
+  // Binding Queue to Exchange with Routing Key
+  await channel.bindQueue("mail_queue", exchange, routingKey);
+
+  const message = { body: "Hello from Direct Exchange!" };
+  channel.publish(exchange, routingKey, Buffer.from(JSON.stringify(message)));
+  
+  console.log("Message sent:", message);
+};</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Consumer Code (Direct)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <pre><code>import amqp from "amqplib";
+
+async function consume() {
+    const connection = await amqp.connect("amqp://localhost");
+    const channel = await connection.createChannel();
+    
+    const queue = "mail_queue";
+    await channel.assertQueue(queue, { durable: false });
+
+    channel.consume(queue, (msg) => {
+        if (msg !== null) {
+            console.log("Received:", msg.content.toString());
+            channel.ack(msg);
+        }
+    });
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="use-cases">
+            <h2>8. Real-World Use Cases</h2>
+            <div class="grid">
+                <div class="card">
+                    <strong>Email System</strong>
+                    <p>User signup → RabbitMQ → Email service</p>
+                </div>
+                <div class="card">
+                    <strong>Order Processing</strong>
+                    <p>Order → Payment → Inventory → Delivery</p>
+                </div>
+                <div class="card">
+                    <strong>Image Processing</strong>
+                    <p>Upload → Resize worker → Store</p>
+                </div>
+                <div class="card">
+                    <strong>Logging System</strong>
+                    <p>App logs → Queue → Log processor → DB</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
